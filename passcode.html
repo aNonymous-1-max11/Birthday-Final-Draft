@@ -1,0 +1,7 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buat passcode pemilik</title>
+<style>body{font-family:system-ui,sans-serif;background:#050912;color:#eaf6ff;max-width:520px;margin:8vh auto;padding:0 20px;line-height:1.5}input,button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #4a6a9a;background:#0d1730;color:#fff;width:100%;box-sizing:border-box;margin:6px 0}button{background:#ffb15c;color:#1b0d00;border:0;font-weight:700}code{display:block;word-break:break-all;background:#0d1730;padding:12px;border-radius:10px;color:#9ff4ff;margin:8px 0}</style></head><body>
+<h2>🔑 Buat passcode pemilik</h2>
+<p>Ketik passcode barumu, lalu salin hasilnya ke <b>once.js</b> (baris <b>OWNER_HASH</b>). Huruf besar/kecil dianggap sama.</p>
+<input id="p" placeholder="passcode baru" autocomplete="off" autocapitalize="off"><button id="b">Buat kode</button>
+<p>Hasil (tempel sebagai nilai OWNER_HASH):</p><code id="o">-</code>
+<script src="once.js"></script><script>document.getElementById('b').onclick=()=>{const v=document.getElementById('p').value;document.getElementById('o').textContent=v.trim()?hofOnce.hash(v):'-'};</script></body></html>

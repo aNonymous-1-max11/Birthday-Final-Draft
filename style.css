@@ -1,0 +1,270 @@
+* { box-sizing:border-box; }
+  body { margin:0; padding:48px 20px; overflow-x:hidden; background:#060814; color:#e8ecff;
+    font-family:"Space Grotesk",system-ui,sans-serif; display:flex; flex-direction:column; gap:64px; }
+  #langit { position:fixed; inset:0; width:100%; height:100%; z-index:-1;
+    background:radial-gradient(ellipse at 80% 15%,#3a2a8055,transparent 55%),radial-gradient(ellipse at 10% 80%,#0e5a7a55,transparent 55%),#060814; }
+  .galeri { width:100%; text-align:center; }
+  .galeri h2 { font-size:2.4rem; font-weight:600; margin:0 0 40px; }
+  figure { position:relative; width:42%; max-width:240px; padding:6px 6px 10px; background:#ffffff0d; border:1px solid #8fd8ff40; border-radius:14px; }
+  figure:nth-of-type(odd) { margin:0 auto -16px -8px; }
+  figure:nth-of-type(even) { margin:0 -8px -16px auto; }
+  figure:last-of-type { margin-bottom:0; }
+  figure img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:9px; background:#141a35; }
+  figcaption { padding-top:8px; font-size:.9rem; color:#a9b4dd; }
+  main { width:100%; max-width:420px; margin:auto; padding:28px 22px; text-align:center;
+    background:#ffffff0a; border:1px solid #8fd8ff33; border-radius:20px; }
+  h1 { font-size:1.6rem; font-weight:600; margin:0 0 8px; }
+  p { color:#a9b4dd; margin:0 0 24px; }
+  input, textarea, button { width:100%; font:inherit; padding:14px 16px; margin-bottom:12px; border-radius:12px; }
+  input, textarea { background:#060814aa; color:#e8ecff; border:1px solid #ffffff26; resize:vertical; }
+  input:focus, textarea:focus, button:focus-visible { outline:2px solid #8fd8ff; }
+  button { margin:0; border:0; background:#8fd8ff; color:#060814; font-weight:600; }
+  button:disabled { opacity:.6; }
+  figure { transform:perspective(700px) rotateY(18deg); }
+  figure:nth-of-type(even) { transform:perspective(700px) rotateY(-18deg); }
+  body { padding-top:0; gap:0; }
+  .babak { min-height:100vh; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .babak h2 { font-size:3rem; margin:0 0 16px; text-shadow:0 0 30px #8fd8ff; }
+  .babak figure, .babak figure:nth-of-type(odd) { width:78%; max-width:340px; margin:0; transform:none; }
+  figcaption { font-size:1.2rem; }
+
+  .music-start { width:auto; min-width:170px; margin-top:12px; padding:12px 20px; border:1px solid #8fd8ff88; border-radius:999px; background:#8fd8ff; color:#060814; font:inherit; font-weight:600; cursor:pointer; box-shadow:0 0 24px #8fd8ff44; }
+
+/* ===== HALL OF FAME: 3D HOLOGRAPHIC ROOMS ===== */
+#hallOfFame {
+  position:fixed; inset:0; z-index:100; display:none; overflow:hidden;
+  color:#eaf7ff; background:
+    radial-gradient(ellipse at 50% 35%, #163b68aa 0%, transparent 52%),
+    radial-gradient(ellipse at 15% 85%, #123c58aa 0%, transparent 45%),
+    #030713;
+  opacity:0; transition:opacity .75s ease;
+  font-family:"Space Grotesk",system-ui,sans-serif;
+}
+#hallOfFame.hof-visible { display:block; opacity:1; }
+#hallOfFame::before {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.32;
+  background-image:linear-gradient(#78dfff12 1px,transparent 1px),linear-gradient(90deg,#78dfff12 1px,transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%);
+}
+.hof-screen {
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; padding:clamp(18px,4vw,48px); text-align:center;
+  opacity:0; visibility:hidden; transform:translateY(18px) scale(.985);
+  transition:opacity .55s ease,transform .65s cubic-bezier(.2,.75,.2,1),visibility .55s;
+}
+.hof-screen.active { opacity:1; visibility:visible; transform:translateY(0) scale(1); }
+.hof-eyebrow { color:#8de8ff; font-size:.72rem; letter-spacing:.28em; text-transform:uppercase; margin:0 0 12px; }
+.hof-title { font-size:clamp(2rem,6vw,4.5rem); line-height:1.05; letter-spacing:.04em; margin:0 0 12px; text-shadow:0 0 30px #42cfff88; }
+.hof-subtitle { color:#a8bfd9; max-width:560px; line-height:1.6; margin:0 auto 30px; font-size:.95rem; }
+.hof-room-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; width:min(760px,100%); }
+.hof-room {
+  min-height:220px; padding:24px 18px; border:1px solid #76dfff66; border-radius:22px;
+  background:linear-gradient(145deg,#163a5b99,#071426cc); color:#effaff; cursor:pointer;
+  box-shadow:inset 0 0 35px #45d8ff12,0 18px 50px #0008; backdrop-filter:blur(14px);
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.hof-room:hover { transform:translateY(-7px); border-color:#a9f1ff; box-shadow:0 0 35px #4bdcff33,0 22px 55px #0009; }
+.hof-room-icon { display:block; font-size:2.8rem; margin-bottom:15px; filter:drop-shadow(0 0 14px #62e4ff); }
+.hof-room strong { display:block; font-size:1.1rem; letter-spacing:.12em; }
+.hof-room small { display:block; color:#a9c5dc; margin-top:9px; line-height:1.5; }
+.hof-back {
+  position:absolute; top:max(18px,env(safe-area-inset-top)); left:18px; z-index:5;
+  width:auto; margin:0; padding:10px 16px; border:1px solid #75dcff88; border-radius:999px;
+  background:#07182ddd; color:#dff8ff; cursor:pointer; backdrop-filter:blur(12px);
+  transition:background .25s ease,transform .25s ease;
+}
+.hof-back:hover { background:#16416a; transform:translateX(-3px); }
+.hof-room-head { margin:0 0 6px; font-size:clamp(1.5rem,4vw,2.5rem); text-shadow:0 0 22px #52dfff88; }
+.hof-room-caption { margin:0 0 24px; color:#9fb8d0; font-size:.9rem; }
+.hof-carousel-wrap { width:min(900px,100%); perspective:1100px; overflow-x:auto; overflow-y:hidden; padding:16px 0 28px; touch-action:pan-y; cursor:grab; scrollbar-width:none; scroll-behavior:smooth; }
+.hof-carousel-wrap::-webkit-scrollbar { display:none; }
+.hof-carousel-wrap.dragging { cursor:grabbing; }
+.hof-track { display:flex; justify-content:flex-start; align-items:center; gap:clamp(12px,2.5vw,24px); width:max-content; padding:0 max(18px,calc((min(900px,100vw) - 205px)/2)); transform-style:preserve-3d; will-change:scroll-position; }
+.hof-card {
+  flex:0 0 clamp(145px,25vw,205px); min-height:210px; padding:18px 14px; border:1px solid #76dfff88;
+  border-radius:18px; color:#effaff; background:linear-gradient(145deg,#163c5dcc,#071426ee);
+  box-shadow:inset 0 0 28px #4ddfff17,0 15px 40px #0008,0 0 22px #40cfff1c;
+  backdrop-filter:blur(12px); cursor:pointer; transform:rotateY(var(--tilt,0deg)) translateZ(var(--depth,0px));
+  transition:transform .35s ease,opacity .35s ease,border-color .35s ease,box-shadow .35s ease;
+  text-align:left;
+}
+.hof-card:hover,.hof-card:focus-visible { border-color:#c5f8ff; box-shadow:0 0 28px #58dcff55,0 18px 42px #0009; transform:translateY(-8px) rotateY(var(--tilt,0deg)); outline:none; }
+.hof-card .hof-card-art { display:grid; place-items:center; height:105px; margin-bottom:14px; border-radius:12px; font-size:2.8rem; background:radial-gradient(circle,#5adfff44,transparent 68%),linear-gradient(135deg,#183e61,#09172d); text-shadow:0 0 22px #6ceaff; }
+.hof-card strong { display:block; font-size:.95rem; line-height:1.3; }
+.hof-card small { display:block; color:#9dbbd2; margin-top:6px; font-size:.76rem; }
+.hof-hint { color:#8daac3; font-size:.78rem; margin:0; }
+.hof-panel {
+  position:relative; width:min(540px,calc(100vw - 34px)); padding:26px;
+  border:1px solid #8be9ff99; border-radius:24px; background:linear-gradient(145deg,#102e4bea,#061426f2);
+  box-shadow:0 0 55px #3ad5ff33,inset 0 0 38px #3ad5ff13; backdrop-filter:blur(20px);
+  animation:hofPanelIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes hofPanelIn { from { opacity:0; transform:translateY(22px) scale(.94); } to { opacity:1; transform:translateY(0) scale(1); } }
+.hof-panel-art { display:grid; place-items:center; width:112px; height:112px; margin:0 auto 18px; border-radius:20px; font-size:3rem; background:radial-gradient(circle,#6ceaff66,transparent 70%),#0a1d35; border:1px solid #8deaff66; box-shadow:0 0 32px #4bdcff33; }
+.hof-panel h3 { margin:0 0 6px; font-size:1.5rem; }
+.hof-panel p { color:#a9c2d8; margin:0 0 18px; }
+.hof-panel-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.hof-action {
+  width:auto; margin:0; padding:11px 17px; border-radius:999px; cursor:pointer;
+  color:#061322; background:#8deaff; font-weight:600; text-decoration:none; font-size:.88rem;
+}
+.hof-action.secondary { color:#dff8ff; border:1px solid #80dfff66; background:#0a2038; }
+.hof-note { color:#8eaac3!important; font-size:.76rem; line-height:1.5; margin-top:16px!important; }
+@media (max-width:600px) {
+  .hof-room-grid { grid-template-columns:1fr; max-width:390px; }
+  .hof-room { min-height:145px; padding:17px; }
+  .hof-room-icon { font-size:2.1rem; margin-bottom:8px; }
+  .hof-card { flex-basis:145px; min-height:190px; padding:13px; }
+  .hof-card .hof-card-art { height:88px; }
+  .hof-panel { padding:22px 17px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #hallOfFame,.hof-screen,.hof-room,.hof-card,.hof-back { transition:none!important; animation:none!important; }
+}
+
+
+/* Real-time 3D architecture behind the Hall of Fame interface */
+#hof3d {
+  position:absolute; inset:0; width:100%; height:100%;
+  display:block; z-index:0; pointer-events:none;
+}
+#hallOfFame .hof-screen { z-index:2; }
+#hallOfFame .hof-screen:not(.active) { pointer-events:none; }
+#hallOfFame .hof-screen.active { pointer-events:auto; }
+#hallOfFame .hof-title, #hallOfFame .hof-room-head {
+  text-shadow:0 0 18px #49dfff, 0 0 42px #147bff;
+}
+#hallOfFame .hof-room, #hallOfFame .hof-panel {
+  background:linear-gradient(145deg,#071b32d9,#061020e8);
+  border-color:#72e8ff99;
+  box-shadow:0 0 28px #29cfff30,inset 0 0 32px #29cfff12;
+}
+@media (prefers-reduced-motion:reduce) {
+  #hof3d { display:none; }
+}
+
+
+/* ULTIMATE HALL OF FAME: cinematic 3D + parallax */
+#hallOfFame { perspective:1400px; isolation:isolate; background:#020611; }
+#hof3d {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+  z-index:0; pointer-events:none;
+}
+#hallOfFame::before { z-index:1; }
+#hallOfFame .hof-screen { z-index:2; transform-style:preserve-3d; }
+#hallOfFame .hof-room, #hallOfFame .hof-panel {
+  background:linear-gradient(145deg,#071d35d9,#040d1eeb);
+  border-color:#77eaffaa;
+  box-shadow:0 0 35px #29cfff35,inset 0 0 35px #29cfff13,0 22px 60px #0009;
+  transform-style:preserve-3d;
+}
+#hallOfFame .hof-room-icon { text-shadow:0 0 18px #6ceaff,0 0 42px #198cff; }
+#hallOfFame .hof-title,#hallOfFame .hof-room-head {
+  text-shadow:0 0 18px #49dfff,0 0 44px #147bff;
+}
+#hallOfFame .hof-card { transform-style:preserve-3d; will-change:transform; }
+#hallOfFame .hof-panel { backdrop-filter:blur(24px); }
+@media(max-width:600px) {
+  #hallOfFame .hof-screen { padding:58px 16px 22px; }
+  #hof3d { opacity:.85; }
+}
+@media(prefers-reduced-motion:reduce) { #hof3d { display:none; } }
+
+  /* Form selalu di atas foto yang sedang beranimasi */
+  main { position:relative; z-index:10; }
+  .babak, .babak figure { pointer-events:none; }
+  .babak .music-start { pointer-events:auto; }
+  button, input, textarea { touch-action:manipulation; }
+
+/* ===== Hologram 3D + panah ===== */
+#hallOfFame #hof3d { opacity:.2; }
+#hofMusic .hof-room-caption, #hofGames .hof-room-caption { margin-bottom:4px; }
+.holo-view { position:relative; width:min(460px,100%); height:min(46vh,390px); }
+.holo-slot { position:absolute; inset:0; }
+.holo-slot canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.holo-fallback { position:absolute; left:50%; top:46%; height:62%; transform:translate(-50%,-50%); border-radius:12px; box-shadow:0 0 30px #4bdcff88; }
+.holo-arrow { position:absolute; top:40%; z-index:3; width:46px; height:46px; margin:0; padding:0 0 4px; border-radius:50%; border:1px solid #76dfffaa; background:#07182dcc; color:#dff8ff; font-size:30px; line-height:1; cursor:pointer; box-shadow:0 0 18px #3ad5ff44; }
+.holo-arrow.left { left:0; } .holo-arrow.right { right:0; }
+.holo-arrow:active { transform:scale(.92); }
+.holo-info { text-align:center; max-width:420px; }
+.holo-title { margin:0; font-size:1.3rem; text-shadow:0 0 18px #49dfff; }
+.holo-sub { margin:4px 0 10px; color:#9fb8d0; font-size:.9rem; }
+.holo-actions .note { color:#a9c2d8; font-size:.85rem; }
+.holo-count { margin:10px 0 0; color:#8daac3; font-size:.78rem; letter-spacing:.2em; }
+.holo-sound { position:absolute; top:max(18px,env(safe-area-inset-top)); right:18px; z-index:5; width:auto; margin:0; padding:10px 16px; border:1px solid #75dcff88; border-radius:999px; background:#07182ddd; color:#dff8ff; font-size:.85rem; cursor:pointer; backdrop-filter:blur(12px); }
+
+/* ===== Security check: keypad fisik di pintu stasiun ===== */
+body.locked { overflow:hidden; }
+.gate { position:fixed; inset:0; z-index:1000; }
+.gate-door { position:absolute; top:0; bottom:0; width:50.5%; transition:transform 1.3s cubic-bezier(.7,0,.2,1);
+  background:repeating-linear-gradient(90deg,transparent 0 38px,#ffffff08 38px 39px),linear-gradient(#0b1224,#050813); }
+.gate-door.l { left:0; border-right:2px solid #22345d; } .gate-door.r { right:0; border-left:2px solid #22345d; }
+.gate-door::after { content:""; position:absolute; top:0; bottom:0; width:12px; background:repeating-linear-gradient(135deg,#ffc233 0 10px,#10131f 10px 20px); opacity:.85; }
+.gate-door.l::after { right:0; } .gate-door.r::after { left:0; }
+.gate.open .gate-door.l { transform:translateX(-101%); } .gate.open .gate-door.r { transform:translateX(101%); }
+.gate-panel { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(300px,84vw); padding:16px 16px 22px;
+  background:linear-gradient(160deg,#b8bcbe,#8e9396); border:9px solid #17191c; border-radius:10px;
+  box-shadow:0 0 0 2px #3a3e43, 0 24px 50px #000b, inset 0 0 0 2px #ffffff30, inset 0 -10px 24px #0003; transition:opacity .5s, transform .5s; }
+.gate.open .gate-panel { opacity:0; pointer-events:none; transform:translate(-50%,-50%) scale(.95); }
+.gate-lcd { height:104px; margin-bottom:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  background:#000; border:3px solid #1d2023; border-radius:4px; box-shadow:inset 0 0 16px #000;
+  color:#46ff46; text-shadow:0 0 8px #1fe01f; font:400 2.6rem/.95 VT323,"Courier New",monospace; letter-spacing:.12em; }
+.gate-lcd span { display:block; white-space:pre; }
+.gate.ok .gate-lcd { color:#46ff46; } .gate.bad .gate-lcd { color:#ff4d4d; text-shadow:0 0 8px #e01f1f; }
+.gate-panel.shake { animation:gshake .45s; }
+@keyframes gshake { 20%,60% { transform:translate(calc(-50% - 9px),-50%); } 40%,80% { transform:translate(calc(-50% + 9px),-50%); } }
+.gate-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:18px 16px; }
+.gate-key { width:auto; height:56px; margin:0; padding:0; border:0; border-radius:6px; cursor:pointer; touch-action:manipulation;
+  background:linear-gradient(#53575b,#383b3f); color:#fff; font:700 1.8rem "Courier New",ui-monospace,monospace;
+  box-shadow:0 6px 0 #1b1d1f, 0 9px 10px #0007, inset 0 1px 0 #ffffff2a; }
+.gate-key.fn { font-size:2.3rem; padding-top:8px; }
+.gate-key:active { transform:translateY(5px); box-shadow:0 1px 0 #1b1d1f, 0 2px 4px #0007, inset 0 1px 0 #ffffff2a; }
+.gate-hint { margin:16px 0 0; font:600 .75rem "Courier New",monospace; color:#2c3033; text-align:center; }
+.gate-hint:empty { display:none; }
+@media (prefers-reduced-motion:reduce) { .gate-door { transition-duration:.4s; } }
+
+/* ===== Ruangan 3D yang bisa dijalani ===== */
+#hallOfFame .hof-screen, #hallOfFame #hof3d { display:none !important; }
+#roomCanvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+#roomUI { position:absolute; inset:0; pointer-events:none; color:#e8f4ff; font-family:"Space Grotesk",system-ui,sans-serif; }
+.room-btn { position:absolute; top:max(14px,env(safe-area-inset-top)); width:auto; margin:0; padding:10px 16px; border:1px solid #75dcff88; border-radius:999px; background:#07182dcc; color:#dff8ff; font-size:.85rem; pointer-events:auto; }
+#roomClose { left:14px; } #roomSound { right:14px; }
+.room-info { position:absolute; left:50%; top:max(68px,calc(env(safe-area-inset-top) + 56px)); transform:translate(-50%,-8px); width:min(340px,90vw); padding:12px 16px; text-align:center;
+  border:1px solid #75dcff55; border-radius:16px; background:#050d1ccc; backdrop-filter:blur(10px); opacity:0; transition:opacity .3s, transform .3s; }
+.room-info.on { opacity:1; transform:translate(-50%,0); }
+#roomTitle { margin:0; font-size:1.15rem; text-shadow:0 0 14px #49dfff; }
+#roomSub { margin:2px 0 0; color:#9fb8d0; font-size:.85rem; }
+#roomAct { margin-top:8px; font-size:.8rem; color:#a9c2d8; pointer-events:auto; }
+.room-hint { position:absolute; left:0; right:0; bottom:200px; margin:0; padding:0 24px; text-align:center; font-size:.8rem; color:#bfe9ff; text-shadow:0 0 8px #000; transition:opacity 1s; }
+.joy { position:absolute; left:24px; bottom:max(32px,env(safe-area-inset-bottom)); width:132px; height:132px; border-radius:50%; border:2px solid #75dcff66; background:#07182d88; pointer-events:auto; touch-action:none; }
+.joy i { position:absolute; left:50%; top:50%; width:58px; height:58px; margin:-29px 0 0 -29px; border-radius:50%; background:#75dcffaa; box-shadow:0 0 18px #3ad5ff; }
+
+/* ===== Vault: brankas sebelum masuk Hall of Fame ===== */
+.vault { --vd:min(230px,32vh,62vw); position:absolute; inset:0; z-index:5; display:none; flex-direction:column; align-items:center; justify-content:center; gap:30px; transition:opacity .9s;
+  background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 46px),radial-gradient(circle at 50% 30%,#1b2438,#04060c 72%); }
+.vault.on { display:flex; } .vault.gone { opacity:0; pointer-events:none; }
+.vault .room-btn { left:14px; }
+.vault-wrap { position:relative; width:var(--vd); height:var(--vd); }
+.vault-wrap::before { content:""; position:absolute; inset:-16px; border-radius:50%; border:6px solid #232a31; background:radial-gradient(circle,#0b3a5c,#03060c 70%); box-shadow:0 0 40px #19a7ff44; }
+.vault-door { position:absolute; inset:0; border-radius:50%; border:10px solid #2b3036; transform-origin:0 50%; transition:transform 1.3s cubic-bezier(.6,0,.2,1);
+  background:conic-gradient(#8d949b,#c9ced2,#7b8289,#b9bfc4,#8d949b,#c9ced2,#7b8289,#b9bfc4,#8d949b); box-shadow:0 14px 36px #000c, inset 0 0 30px #0007; }
+.vault-door::before { content:""; position:absolute; inset:11%; border-radius:50%; border:5px solid #4a5058; box-shadow:inset 0 0 14px #0006; }
+.vault.open .vault-door { transform:perspective(900px) rotateY(-105deg); }
+.vault-wheel { position:absolute; left:50%; top:50%; width:46%; height:46%; margin:-23% 0 0 -23%; border-radius:50%; border:7px solid #3a4047; background:#9aa1a7; box-shadow:0 3px 8px #0008; }
+.vault-wheel::before, .vault-wheel::after { content:""; position:absolute; left:50%; top:-12%; width:8%; height:124%; margin-left:-4%; background:#3a4047; border-radius:4px; }
+.vault-wheel::after { transform:rotate(90deg); }
+.vault.unlock .vault-wheel { transform:rotate(720deg); transition:transform 1.4s ease-in-out; }
+.bolt { position:absolute; left:50%; top:50%; width:20px; height:11px; margin:-5px 0 0 -10px; border-radius:3px; background:#20252b; transition:transform .8s .5s;
+  transform:rotate(var(--a)) translateX(calc(var(--vd) / 2 + 4px)); }
+.vault.unlock .bolt { transform:rotate(var(--a)) translateX(calc(var(--vd) / 2 - 18px)); }
+.vault-panel { position:relative; left:auto; top:auto; transform:none; width:min(280px,78vw); padding:12px 12px 14px; border-width:7px; }
+.vault-panel .gate-lcd { height:72px; margin-bottom:14px; font-size:2.1rem; }
+.vault-panel .gate-pad { gap:12px; } .vault-panel .gate-key { height:42px; font-size:1.4rem; box-shadow:0 5px 0 #1b1d1f, 0 7px 8px #0007, inset 0 1px 0 #ffffff2a; }
+.vault-panel .gate-key.fn { font-size:1.8rem; padding-top:6px; }
+.vault-panel.shake { animation:vshake .45s; }
+@keyframes vshake { 20%,60% { transform:translateX(-9px); } 40%,80% { transform:translateX(9px); } }
+.vault.bad .gate-lcd { color:#ff4d4d; text-shadow:0 0 8px #e01f1f; }
+.vault.open .vault-panel, .vault.unlock .vault-panel { opacity:.0; transition:opacity .8s 1.4s; }
+
+/* tombol layar penuh dan suara (ringkas) */
+#roomSound { right:64px; padding:10px 14px; } #roomFull { right:14px; padding:10px 14px; } .room-info { display:none; }

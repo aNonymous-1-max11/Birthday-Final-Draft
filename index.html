@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYSTEM OPERATED BY LUCIFER</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
+</head>
+<body>
+<canvas id="langit" aria-hidden="true"></canvas>
+<div class="gate" id="gate" role="dialog" aria-label="Security check" data-lenis-prevent>
+  <div class="gate-door l"></div><div class="gate-door r"></div>
+  <div class="gate-panel" id="gatePanel">
+    <div class="gate-lcd"><span id="gateL1">ENTER</span><span id="gateL2">CODE</span></div>
+    <div class="gate-pad" id="gatePad"></div>
+    <p class="gate-hint" id="gateHint"></p>
+  </div>
+</div>
+<header class="babak"><h2>Me through 16 Years</h2><p>Scroll buat mulai perjalanan</p><button class="music-start" id="startJourney" type="button">▶ Start Journey</button></header>
+<section class="babak"><figure><img src="foto1.jpg" alt="Foto 1"><figcaption>Waktu kecil</figcaption></figure></section>
+<section class="babak"><figure><img src="foto2.jpg" alt="Foto 2"><figcaption>Masa TK</figcaption></figure></section>
+<section class="babak"><figure><img src="foto3.jpg" alt="Foto 3"><figcaption>Anak SD</figcaption></figure></section>
+<section class="babak"><figure><img src="foto4.jpg" alt="Foto 4"><figcaption>Masa SMP</figcaption></figure></section>
+<section class="babak"><figure><img src="foto5.jpg" alt="Foto 5"><figcaption>Sekarang, 16!</figcaption></figure></section>
+<main>
+  <h1>Bentar lagi aku ultah!</h1>
+  <p id="info">Tulis doa dan harapan kamu buat aku, ya.</p>
+  <form id="form" novalidate>
+    <!-- GANTI dengan access key kamu dari web3forms.com -->
+    <input type="hidden" name="access_key" value="c066c095-86e1-4df6-bf23-85dc83dd2e9f">
+    <input type="hidden" name="subject" value="Doa ultah baru">
+    <input name="nama" placeholder="Nama kamu" required>
+    <textarea data-lenis-prevent name="doa" rows="5" placeholder="Doa dan harapan" required></textarea>
+    <button id="tombol">Kirim doa</button>
+  </form>
+</main>
+<script src="once.js?v=26"></script>
+<script src="form.js?v=26"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="main.js?v=26"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js?v=26"></script>
+
+<div id="hallOfFame" aria-label="Hall of Fame" data-lenis-prevent>
+  <canvas id="roomCanvas"></canvas>
+  <div id="roomUI">
+    <button class="room-btn" id="roomClose" type="button">✕ TUTUP</button>
+    <button class="room-btn" id="roomSound" type="button">🔊</button>
+    <button class="room-btn" id="roomFull" type="button" aria-label="Layar penuh">⛶</button>
+    <p class="room-hint" id="roomHint">Joystick kiri untuk jalan · geser layar untuk menoleh · dekati hologram</p>
+    <div class="joy"><i></i></div>
+  </div>
+  <div class="vault" id="vault" data-lenis-prevent>
+    <button class="room-btn" id="vClose" type="button">✕ KELUAR</button>
+    <div class="vault-wrap"><div class="vault-door" id="vaultDoor"><div class="vault-wheel"></div></div></div>
+    <div class="gate-panel vault-panel" id="vPanel">
+      <div class="gate-lcd"><span id="vL1">VAULT</span><span id="vL2">LOCKED</span></div>
+      <div class="gate-pad" id="vPad"></div>
+      <p class="gate-hint" id="vHint"></p>
+    </div>
+  </div>
+  <canvas id="hof3d" aria-hidden="true"></canvas>
+  <section class="hof-screen active" id="hofHome">
+    <button class="hof-back" type="button" id="hofClose">✕ TUTUP</button>
+    <p class="hof-eyebrow">A part of my universe</p>
+    <h2 class="hof-title">HALL OF FAME</h2>
+    <p class="hof-subtitle">A little collection of things that have been part of my journey. Choose a room and explore.</p>
+    <div class="hof-room-grid">
+      <button class="hof-room" type="button" data-room="music">
+        <span class="hof-room-icon">♫</span><strong>MUSIC ARCHIVE</strong>
+        <small>9 songs · sounds that became memories</small>
+      </button>
+      <button class="hof-room" type="button" data-room="games">
+        <span class="hof-room-icon">◈</span><strong>GAMING ARCHIVE</strong>
+        <small>8 games · worlds worth remembering</small>
+      </button>
+    </div>
+  </section>
+  <section class="hof-screen" id="hofMusic">
+    <button class="hof-back" type="button" data-back="home">← BACK</button>
+    <p class="hof-eyebrow">Room 01 / Sound & memories</p>
+    <h2 class="hof-room-head">MUSIC ARCHIVE</h2>
+    <p class="hof-room-caption">Tekan panah kiri atau kanan untuk ganti.</p>
+    <div class="holo-view">
+      <div class="holo-slot"></div>
+      <button class="holo-arrow left" type="button" data-dir="-1" aria-label="Sebelumnya">‹</button>
+      <button class="holo-arrow right" type="button" data-dir="1" aria-label="Berikutnya">›</button>
+    </div>
+    <div class="holo-info"><h3 class="holo-title"></h3><p class="holo-sub"></p><div class="holo-actions"></div><p class="holo-count"></p></div>
+  </section>
+  <section class="hof-screen" id="hofGames">
+    <button class="hof-back" type="button" data-back="home">← BACK</button>
+    <p class="hof-eyebrow">Room 02 / Worlds & adventures</p>
+    <h2 class="hof-room-head">GAMING ARCHIVE</h2>
+    <p class="hof-room-caption">Tekan panah kiri atau kanan untuk ganti.</p>
+    <div class="holo-view">
+      <div class="holo-slot"></div>
+      <button class="holo-arrow left" type="button" data-dir="-1" aria-label="Sebelumnya">‹</button>
+      <button class="holo-arrow right" type="button" data-dir="1" aria-label="Berikutnya">›</button>
+    </div>
+    <div class="holo-info"><h3 class="holo-title"></h3><p class="holo-sub"></p><div class="holo-actions"></div><p class="holo-count"></p></div>
+  </section>
+  <section class="hof-screen" id="hofDetail">
+    <button class="hof-back" type="button" data-back="room">← BACK</button>
+    <div class="hof-panel" id="hofPanel">
+      <div class="holo" id="hofPanelArt" aria-hidden="true">
+        <div class="holo-rings"><i></i><i></i><i></i></div>
+        <div class="holo-beam"></div>
+        <div class="holo-card" id="holoCard"><span id="holoIcon">♫</span></div>
+      </div>
+      <h3 id="hofPanelTitle">Song title</h3>
+      <p id="hofPanelSubtitle">Artist</p>
+      <div class="hof-panel-actions" id="hofPanelActions"></div>
+      <p class="hof-note" id="hofPanelNote"></p>
+    </div>
+  </section>
+</div>
+
+<script src="hall.js?v=26"></script>
+<script src="fx.js?v=26"></script>
+<script src="room.js?v=26"></script>
+<script src="film.js?v=26"></script>
+<script src="farewell.js?v=26"></script>
+<script src="cockpit.js?v=26"></script>
+<script src="warp.js?v=26"></script>
+<script src="vault.js?v=26"></script>
+
+<script src="gate.js?v=26"></script>
+<script>
+  // Pengaman: kalau gate.js gagal dimuat (misal lupa diupload), gerbang dibuka otomatis
+  setTimeout(function () {
+    var g = document.getElementById('gate');
+    if (g && !g.dataset.ready) { g.remove(); document.body.classList.remove('locked'); }
+  }, 4000);
+</script>
+</body>
+</html>
