@@ -1,7 +1,7 @@
 // Security check: keypad ala panel pintu stasiun luar angkasa. Masukkan kode, tekan # untuk konfirmasi.
 (() => {
   const KODE = '1112';        // <-- GANTI kode akses di sini (angka saja)
-  const PETUNJUK = '';        // <-- isi kalau mau kasih petunjuk, misalnya 'tanggal lahir'
+  const PETUNJUK = 'Aku Lahir Tanggal Berapa? Bulan Berapa?';        // <-- isi kalau mau kasih petunjuk, misalnya 'tanggal lahir'
   const gate = document.getElementById('gate');
   if (!gate) return;
   gate.dataset.ready = '1';
