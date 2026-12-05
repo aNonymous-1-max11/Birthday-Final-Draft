@@ -1,0 +1,24 @@
+# Caption foto Warp of Time. Format: nomor: tulisan
+# Contoh:  1: Liburan ke Bali
+# Dikosongkan = otomatis (foto awal: Waktu kecil, Masa TK, dst; foto memori: MEMORI 1, MEMORI 2, dst)
+
+1:Oh, 8.7
+2:It's End? Already?
+3:First Time Half Marathon
+4:Hi, Dutam
+5:10.D Here We Go
+6:Kompe ML
+7:ee..
+8:Main Parfum
+9:Parfum, Lagi
+10:New Running Buddy
+11:Thank you
+12:For Always
+13:Being 
+14:On
+15:My Journey
+16:
+17:
+18:
+19:
+20:
