@@ -1,7 +1,7 @@
 // Vault: Hall of Fame tersimpan di dalam brankas. Perlu kode akses dulu sebelum pintunya terbuka.
 (() => {
   const KODE = '2010';        // <-- GANTI kode vault di sini (angka saja)
-  const PETUNJUK = '';        // <-- isi kalau mau kasih petunjuk
+  const PETUNJUK = 'Tahun Berapa?';        // <-- isi kalau mau kasih petunjuk
   const $ = id => document.getElementById(id);
   const hall = $('hallOfFame'), vault = $('vault');
   if (!hall || !vault) return;
